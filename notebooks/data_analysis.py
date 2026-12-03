@@ -22,3 +22,13 @@ df.describe(include="all")
 missing_values = df.isnull().sum()
 # check duplicate rows
 duplicate_rows = df.duplicated().sum()
+# check unique values for each column
+for column in df.columns:
+    print(f"\n{column}:")
+    print(df[column].unique()[:20])
+# calculate summary statistics for numerical columns
+numerical_summary = df.describe().T
+numerical_summary
+# calculate summary statistics for categorical columns
+categorical_summary = df.describe(include="object").T
+categorical_summary
