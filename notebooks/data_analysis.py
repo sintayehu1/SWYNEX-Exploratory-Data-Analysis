@@ -143,3 +143,102 @@ print("Youngest passenger:", df["Age"].min())
 print("Oldest passenger:", df["Age"].max())
 print("Average age:", round(df["Age"].mean(), 2))
 print("Median age:", round(df["Age"].median(), 2))
+# analyze survival age and survival together
+df["AgeGroup"] = pd.cut(
+    df["Age"],
+    bins=[0, 12, 18, 35, 60, 100],
+    labels=["Child", "Teenager", "Young Adult", "Adult", "Senior"]
+)
+# Calculate survival by age group
+age_group_survival = df.groupby(
+    "AgeGroup",
+    observed=False
+)["Survived"].agg(
+    Passengers="count",
+    Survivors="sum",
+    Survival_Rate="mean"
+)
+
+age_group_survival["Survival_Rate"] = (
+    age_group_survival["Survival_Rate"] * 100
+).round(2)
+
+age_group_survival
+# create chart for survival rate by age group
+plt.figure(figsize=(9, 5))
+
+sns.barplot(
+    data=df,
+    x="AgeGroup",
+    y="Survived",
+    estimator="mean",
+    errorbar=None,
+    palette="coolwarm"
+)
+
+plt.title("Survival Rate by Age Group")
+plt.xlabel("Age Group")
+plt.ylabel("Survival Rate")
+plt.ylim(0, 1)
+plt.xticks(rotation=20)
+plt.tight_layout()
+plt.savefig("../outputs/figures/survival_by_age_group.png", dpi=300)
+plt.show()
+# analyze family size
+family_survival = df.groupby("FamilySize")["Survived"].agg(
+    Passengers="count",
+    Survivors="sum",
+    Survival_Rate="mean"
+)
+
+family_survival["Survival_Rate"] = (
+    family_survival["Survival_Rate"] * 100
+).round(2)
+
+family_survival
+# create chart for survival rate by family size
+plt.figure(figsize=(9, 5))
+
+sns.barplot(
+    data=df,
+    x="FamilySize",
+    y="Survived",
+    estimator="mean",
+    errorbar=None,
+    color="teal"
+)
+
+plt.title("Survival Rate by Family Size")
+plt.xlabel("Family Size")
+plt.ylabel("Survival Rate")
+plt.ylim(0, 1)
+
+plt.tight_layout()
+plt.savefig("../outputs/figures/survival_by_family_size.png", dpi=300)
+plt.show()
+# analyze fare distribution
+plt.figure(figsize=(8, 5))
+
+sns.boxplot(data=df, x="Fare", color="orange")
+
+plt.title("Fare Distribution and Outliers")
+plt.xlabel("Fare")
+
+plt.tight_layout()
+plt.savefig("../outputs/figures/fare_boxplot.png", dpi=300)
+plt.show()
+# indentify high fare outliers
+q1 = df["Fare"].quantile(0.25)
+q3 = df["Fare"].quantile(0.75)
+iqr = q3 - q1
+
+lower_bound = q1 - 1.5 * iqr
+upper_bound = q3 + 1.5 * iqr
+
+fare_outliers = df[
+    (df["Fare"] < lower_bound) |
+    (df["Fare"] > upper_bound)
+]
+
+print("Number of fare outliers:", len(fare_outliers))
+fare_outliers.head()
