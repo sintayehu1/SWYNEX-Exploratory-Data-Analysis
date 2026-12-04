@@ -12,8 +12,6 @@ The dataset used in this project is the cleaned dataset prepared during Task 1.
 
 Original dataset source:
 
-[Insert your original public dataset link]
-
 ## Tools Used
 
 - Python
