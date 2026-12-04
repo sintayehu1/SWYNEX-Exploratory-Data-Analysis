@@ -3,13 +3,14 @@ import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 import seaborn as sns
+from pathlib import Path
 # Make charts look professional
 sns.set_theme(style="whitegrid")
 
 # Display more columns
 pd.set_option("display.max_columns", None)
 # load cleaned dataset
-df = pd.read_csv("data/train.csv")
+df = pd.read_csv("../data/train.csv")
 df.head()
 print("Rows:", df.shape[0])
 print("Columns:", df.shape[1])
@@ -27,14 +28,21 @@ for column in df.columns:
     print(f"\n{column}:")
     print(df[column].unique()[:20])
 # calculate summary statistics for numerical columns
-numerical_summary = df.describe().T
+numerical_summary = df.select_dtypes(include=[np.number]).describe().T
 numerical_summary
 # calculate summary statistics for categorical columns
-categorical_summary = df.describe(include="object").T
+categorical_columns = df.select_dtypes(
+    include=["object", "string"]
+).columns
+
+categorical_summary = df[categorical_columns].describe().T
 categorical_summary
 # save summary statistics to CSV files
-numerical_summary.to_csv("output/summary_statistics.csv")
-categorical_summary.to_csv("output/categorical_summary.csv")
+output_dir = Path("../outputs")
+output_dir.mkdir(parents=True, exist_ok=True)
+
+numerical_summary.to_csv(output_dir / "summary_statistics.csv")
+categorical_summary.to_csv(output_dir / "categorical_summary.csv")
 # calculate statistics for numerical columns
 print("Average age:", round(df["Age"].mean(), 2))
 print("Median age:", round(df["Age"].median(), 2))
@@ -60,7 +68,7 @@ plt.ylabel("Number of Passengers")
 plt.xticks([0, 1], ["Did Not Survive", "Survived"])
 
 plt.tight_layout()
-plt.savefig("../outputs/figures/survival_count.png", dpi=300)
+plt.savefig(output_dir / "figures" / "survival_count.png", dpi=300)
 plt.show()
 # calculate survival rate by sex
 gender_survival = df.groupby("Sex")["Survived"].agg(
@@ -92,7 +100,7 @@ plt.ylabel("Survival Rate")
 plt.ylim(0, 1)
 
 plt.tight_layout()
-plt.savefig("../outputs/figures/survival_by_gender.png", dpi=300)
+plt.savefig(output_dir / "figures" / "survival_by_gender.png", dpi=300)
 plt.show()
 # calculate survival by passenger class
 class_survival = df.groupby("Pclass")["Survived"].agg(
@@ -124,7 +132,7 @@ plt.ylabel("Survival Rate")
 plt.ylim(0, 1)
 
 plt.tight_layout()
-plt.savefig("../outputs/figures/survival_by_class.png", dpi=300)
+plt.savefig(output_dir / "figures" / "survival_by_class.png", dpi=300)
 plt.show()
 # analyze survival by age group
 plt.figure(figsize=(8, 5))
@@ -136,7 +144,7 @@ plt.xlabel("Age")
 plt.ylabel("Number of Passengers")
 
 plt.tight_layout()
-plt.savefig("../outputs/figures/age_distribution.png", dpi=300)
+plt.savefig(output_dir / "figures" / "age_distribution.png", dpi=300)
 plt.show()
 # calculate age survival statistics
 print("Youngest passenger:", df["Age"].min())
@@ -182,9 +190,10 @@ plt.ylabel("Survival Rate")
 plt.ylim(0, 1)
 plt.xticks(rotation=20)
 plt.tight_layout()
-plt.savefig("../outputs/figures/survival_by_age_group.png", dpi=300)
+plt.savefig(output_dir / "figures" / "survival_by_age_group.png", dpi=300)
 plt.show()
 # analyze family size
+df["FamilySize"] = df["SibSp"] + df["Parch"] + 1
 family_survival = df.groupby("FamilySize")["Survived"].agg(
     Passengers="count",
     Survivors="sum",
@@ -214,7 +223,7 @@ plt.ylabel("Survival Rate")
 plt.ylim(0, 1)
 
 plt.tight_layout()
-plt.savefig("../outputs/figures/survival_by_family_size.png", dpi=300)
+plt.savefig(output_dir / "figures" / "survival_by_family_size.png", dpi=300)
 plt.show()
 # analyze fare distribution
 plt.figure(figsize=(8, 5))
@@ -225,7 +234,7 @@ plt.title("Fare Distribution and Outliers")
 plt.xlabel("Fare")
 
 plt.tight_layout()
-plt.savefig("../outputs/figures/fare_boxplot.png", dpi=300)
+plt.savefig(output_dir / "figures" / "fare_boxplot.png", dpi=300)
 plt.show()
 # indentify high fare outliers
 q1 = df["Fare"].quantile(0.25)
