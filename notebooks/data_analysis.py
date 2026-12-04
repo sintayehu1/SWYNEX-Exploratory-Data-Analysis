@@ -32,3 +32,33 @@ numerical_summary
 # calculate summary statistics for categorical columns
 categorical_summary = df.describe(include="object").T
 categorical_summary
+# save summary statistics to CSV files
+numerical_summary.to_csv("output/summary_statistics.csv")
+categorical_summary.to_csv("output/categorical_summary.csv")
+# calculate statistics for numerical columns
+print("Average age:", round(df["Age"].mean(), 2))
+print("Median age:", round(df["Age"].median(), 2))
+print("Average fare:", round(df["Fare"].mean(), 2))
+print("Minimum fare:", df["Fare"].min())
+print("Maximum fare:", df["Fare"].max())
+#calculate number of survivors and non-survivors
+survivor_count = df["Survived"].value_counts()
+print("\nSurvivor Count:")
+print(survivor_count)
+# calculate percentage of survivors
+survivor_percentage = df["Survived"].mean() * 100
+print("\nSurvivor Percentage:")
+print(survivor_percentage)
+# create chart for survivors
+plt.figure(figsize=(7, 5))
+
+sns.countplot(data=df, x="Survived", palette="Set2")
+
+plt.title("Number of Survivors and Non-Survivors")
+plt.xlabel("Survival Status")
+plt.ylabel("Number of Passengers")
+plt.xticks([0, 1], ["Did Not Survive", "Survived"])
+
+plt.tight_layout()
+plt.savefig("../outputs/figures/survival_count.png", dpi=300)
+plt.show()
