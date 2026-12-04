@@ -242,3 +242,30 @@ fare_outliers = df[
 
 print("Number of fare outliers:", len(fare_outliers))
 fare_outliers.head()
+# create correlation matrix
+correlation_columns = [
+    "Survived",
+    "Pclass",
+    "Age",
+    "SibSp",
+    "Parch",
+    "Fare",
+    "FamilySize"
+]
+
+correlation_matrix = df[correlation_columns].corr()
+correlation_matrix
+# create heatmap for correlation matrix
+correlation_columns = [
+    "Survived",
+    "Pclass",
+    "Age",
+    "SibSp",
+    "Parch",
+    "Fare",
+    "FamilySize"
+]
+
+correlation_matrix = df[correlation_columns].corr()
+
+correlation_matrix
