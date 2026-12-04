@@ -41,12 +41,13 @@ The analysis includes:
 
 ## Key Insights
 
-1. The overall survival rate was approximately XX%.
-2. Female passengers had a higher survival rate than male passengers.
-3. Higher passenger classes had higher survival rates.
-4. Passenger ages were concentrated mainly among young and middle-aged adults.
-5. Fare values contained high-value outliers.
-6. Survival rates varied depending on family size.
+1. The overall survival rate was approximately 38.38%.
+2. Female passengers had a higher survival rate than male passengers. This suggests that gender was strongly associated with survival outcomes.
+3. Passengers in first class had a higher survival rate than passengers in second and third class.
+4. Most passengers were young or middle-aged adults. Very young children and elderly passengers represented smaller groups.
+5. The fare distribution contained high-value outliers. These passengers may have purchased premium tickets or traveled as part of expensive group bookings.
+6. 
+Survival rates varied according to family size. Passengers traveling with small families may have had different outcomes from solo travelers or passengers in very large families.
 
 ## Project Files
 
