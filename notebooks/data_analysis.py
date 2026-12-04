@@ -62,3 +62,84 @@ plt.xticks([0, 1], ["Did Not Survive", "Survived"])
 plt.tight_layout()
 plt.savefig("../outputs/figures/survival_count.png", dpi=300)
 plt.show()
+# calculate survival rate by sex
+gender_survival = df.groupby("Sex")["Survived"].agg(
+    Passengers="count",
+    Survivors="sum",
+    Survival_Rate="mean"
+)
+
+gender_survival["Survival_Rate"] = (
+    gender_survival["Survival_Rate"] * 100
+).round(2)
+
+gender_survival
+# create chart for survival rate by sex
+plt.figure(figsize=(7, 5))
+
+sns.barplot(
+    data=df,
+    x="Sex",
+    y="Survived",
+    estimator="mean",
+    errorbar=None,
+    palette="pastel"
+)
+
+plt.title("Survival Rate by Gender")
+plt.xlabel("Gender")
+plt.ylabel("Survival Rate")
+plt.ylim(0, 1)
+
+plt.tight_layout()
+plt.savefig("../outputs/figures/survival_by_gender.png", dpi=300)
+plt.show()
+# calculate survival by passenger class
+class_survival = df.groupby("Pclass")["Survived"].agg(
+    Passengers="count",
+    Survivors="sum",
+    Survival_Rate="mean"
+)
+
+class_survival["Survival_Rate"] = (
+    class_survival["Survival_Rate"] * 100
+).round(2)
+
+class_survival
+# create chart for survival rate by passenger class
+plt.figure(figsize=(7, 5))
+
+sns.barplot(
+    data=df,
+    x="Pclass",
+    y="Survived",
+    estimator="mean",
+    errorbar=None,
+    palette="viridis"
+)
+
+plt.title("Survival Rate by Passenger Class")
+plt.xlabel("Passenger Class")
+plt.ylabel("Survival Rate")
+plt.ylim(0, 1)
+
+plt.tight_layout()
+plt.savefig("../outputs/figures/survival_by_class.png", dpi=300)
+plt.show()
+# analyze survival by age group
+plt.figure(figsize=(8, 5))
+
+sns.histplot(data=df, x="Age", bins=30, kde=True, color="steelblue")
+
+plt.title("Distribution of Passenger Ages")
+plt.xlabel("Age")
+plt.ylabel("Number of Passengers")
+
+plt.tight_layout()
+plt.savefig("../outputs/figures/age_distribution.png", dpi=300)
+plt.show()
+# calculate age survival statistics
+print("Youngest passenger:", df["Age"].min())
+print("Oldest passenger:", df["Age"].max())
+print("Average age:", round(df["Age"].mean(), 2))
+print("Median age:", round(df["Age"].median(), 2))
